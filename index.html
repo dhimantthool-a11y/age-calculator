@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Age Calculator</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #84fab0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(45deg, #ff6a00, #ee0979);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.box {
+    background: #f3f3f3;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Age Calculator</h1>
+
+    <input type="date" id="dob">
+    <br>
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result">
+        <div class="box" id="age"></div>
+        <div class="box" id="days"></div>
+        <div class="box" id="birthday"></div>
+    </div>
+</div>
+
+<script>
+function calculateAge() {
+    let dob = document.getElementById("dob").value;
+
+    if (dob === "") {
+        alert("Please select date");
+        return;
+    }
+
+    let birthDate = new Date(dob);
+    let today = new Date();
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    if (days < 0) {
+        months--;
+        let lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += lastMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    // Total days lived
+    let diff = today - birthDate;
+    let totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    // Next birthday
+    let nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+    if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+    }
+
+    let daysLeft = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+
+    document.getElementById("age").innerHTML =
+        "Age: " + years + " Years " + months + " Months " + days + " Days";
+
+    document.getElementById("days").innerHTML =
+        "Total Days Lived: " + totalDays;
+
+    document.getElementById("birthday").innerHTML =
+        "Days Until Next Birthday: " + daysLeft;
+}
+</script>
+
+</body>
+</html>
